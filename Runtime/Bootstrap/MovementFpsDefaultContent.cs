@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
-using Deucarian.Common;
+using System.Linq;
+using Deucarian.TemplateGameMovementFps.Content;
 using Deucarian.Combat;
 using Deucarian.RunUpgrades;
 using Deucarian.TemplateGameMovementFps.Actors;
@@ -17,16 +18,42 @@ namespace Deucarian.TemplateGameMovementFps
     {
         internal CombatCatalog CombatCatalog { get; } = BasicMovementFpsGame.CreateCombatCatalog();
         internal MovementFpsPlayerDefinition Player { get; } = BasicMovementFpsGame.CreatePlayerDefinition();
-        internal MovementFpsEnemyDefinition Enemy { get; } = BasicMovementFpsGame.CreateEnemyDefinition();
-        internal MovementFpsEnemyDefinition LeapingRunner { get; } = BasicMovementFpsGame.CreateLeapingRunnerDefinition();
-        internal MovementFpsEnemyDefinition BoneBulwark { get; } = BasicMovementFpsGame.CreateBoneBulwarkDefinition();
-        internal MovementFpsEnemyDefinition ChoirOgre { get; } = BasicMovementFpsGame.CreateChoirOgreDefinition();
-        internal MovementFpsWaveDefinition Wave { get; } = BasicMovementFpsGame.CreatePrototypeWaveDefinition();
-        internal MovementFpsGunDefinition Carbine { get; } = BasicMovementFpsGame.CreateCarbineDefinition();
-        internal MovementFpsGunDefinition RiftLauncher { get; } = BasicMovementFpsGame.CreateRiftLauncherDefinition();
-        internal MovementFpsAutoPowerDefinition OrbitPulse { get; } = BasicMovementFpsGame.CreateOrbitPulseDefinition();
-        internal MovementFpsAutoPowerDefinition ChainBolt { get; } = BasicMovementFpsGame.CreateChainBoltDefinition();
-        internal MovementFpsAutoPowerDefinition GroundRift { get; } = BasicMovementFpsGame.CreateGroundRiftDefinition();
+        internal MovementFpsEnemyDefinition Enemy { get; }
+        internal MovementFpsEnemyDefinition LeapingRunner { get; }
+        internal MovementFpsEnemyDefinition BoneBulwark { get; }
+        internal MovementFpsEnemyDefinition ChoirOgre { get; }
+        internal MovementFpsWaveDefinition Wave { get; }
+        internal MovementFpsGunDefinition RiftLauncher { get; }
+        internal MovementFpsAutoPowerDefinition ChainBolt { get; }
+        internal MovementFpsAutoPowerDefinition GroundRift { get; }
+        internal IReadOnlyList<MovementFpsGunDefinition> StartingGuns { get; }
+        internal IReadOnlyList<MovementFpsAutoPowerDefinition> StartingPowers { get; }
+
+        internal MovementFpsDefaultContent() : this(BasicMovementFpsGame.CreateStartingLoadoutDefinition()) { }
+
+        internal MovementFpsDefaultContent(MovementFpsStartingLoadoutDefinition loadout)
+        {
+            var library = BasicMovementFpsGame.CreateContentLibrary(loadout);
+            var report = MovementFpsContentValidator.Validate(library);
+            if (!report.IsValid)
+                throw new ArgumentException(string.Join(Environment.NewLine, report.Errors), nameof(loadout));
+
+            // Resolve once, in authored order. The player snapshots these definitions for every restart.
+            var guns = library.Guns.ToDictionary(item => item.Id, StringComparer.Ordinal);
+            var powers = library.Powers.ToDictionary(item => item.Id, StringComparer.Ordinal);
+            StartingGuns = library.StartingLoadout.StartingGunIds.Select(id => guns[id]).ToArray();
+            StartingPowers = library.StartingLoadout.StartingPowerIds.Select(id => powers[id]).ToArray();
+
+            RiftLauncher = guns[BasicMovementFpsGame.RiftLauncherId];
+            ChainBolt = powers[BasicMovementFpsGame.ChainBoltId];
+            GroundRift = powers[BasicMovementFpsGame.GroundRiftId];
+            Wave = library.Wave;
+            var enemies = library.Enemies.ToDictionary(item => item.Id, StringComparer.Ordinal);
+            Enemy = enemies[BasicMovementFpsGame.HuskThrallId];
+            LeapingRunner = enemies[BasicMovementFpsGame.LeapingRunnerId];
+            BoneBulwark = enemies[BasicMovementFpsGame.BoneBulwarkId];
+            ChoirOgre = enemies[BasicMovementFpsGame.ChoirOgreId];
+        }
 
         internal MovementFpsEnemyDefinition FindEnemy(string id)
         {

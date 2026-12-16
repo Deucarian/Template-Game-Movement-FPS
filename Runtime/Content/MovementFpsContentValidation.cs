@@ -32,7 +32,7 @@ namespace Deucarian.TemplateGameMovementFps.Content
                 copy[index] = source[index] ?? string.Empty;
             }
 
-            return copy;
+            return Array.AsReadOnly(copy);
         }
     }
 

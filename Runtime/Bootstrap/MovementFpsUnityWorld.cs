@@ -239,8 +239,8 @@ namespace Deucarian.TemplateGameMovementFps
             Player.Initialize(
                 _owner,
                 _content.Player,
-                new[] { _content.Carbine, _content.RiftLauncher },
-                new[] { _content.OrbitPulse, _content.ChainBolt, _content.GroundRift });
+                _content.StartingGuns,
+                _content.StartingPowers);
         }
 
         public void ApplyUpgradeContent(RunUpgradeId id)

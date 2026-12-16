@@ -39,7 +39,7 @@ namespace Deucarian.TemplateGameMovementFps.Editor
             string sampleRoot = ResolveSampleRoot(report);
             if (!string.IsNullOrWhiteSpace(sampleRoot))
             {
-                RequireSampleFile(sampleRoot, "Content/DefaultLoadout/loadout.json", report);
+                RequireSampleFile(sampleRoot, "Scenes/BasicMovementFpsGame.unity", report);
             }
 
             Merge(report, ValidateContentLibrary(BasicMovementFpsGame.CreateContentLibrary()));
@@ -55,7 +55,7 @@ namespace Deucarian.TemplateGameMovementFps.Editor
 
             return File.Exists(Path.Combine(
                 sampleRoot,
-                "Content/DefaultLoadout/loadout.json".Replace(
+                "Scenes/BasicMovementFpsGame.unity".Replace(
                     '/',
                     Path.DirectorySeparatorChar)));
         }

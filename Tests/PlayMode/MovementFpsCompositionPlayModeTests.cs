@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Deucarian.TemplateGameMovementFps.Actors;
+using Deucarian.TemplateGameMovementFps.Content;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -45,6 +46,47 @@ namespace Deucarian.TemplateGameMovementFps.PlayModeTests
                 Assert.That(clips.All(clip => clip == null), Is.True);
             }
             finally { if (root != null) Object.DestroyImmediate(root); }
+        }
+
+        [UnityTest]
+        public IEnumerator AuthoredOrderAndSubsetSurviveActivationAndRestart()
+        {
+            var root = new GameObject("Authored loadout");
+            root.SetActive(false);
+            try
+            {
+                var controller = root.AddComponent<MovementFpsTemplateController>();
+                var missing = new MovementFpsStartingLoadoutDefinition("invalid", new[] { "missing" },
+                    new[] { BasicMovementFpsGame.OrbitPulseId });
+                StringAssert.Contains("missing", Assert.Throws<System.ArgumentException>(
+                    () => controller.BootstrapWithLoadout(missing)).Message);
+                Assert.IsNull(controller.Player);
+                Assert.AreEqual(0, root.transform.childCount);
+
+                var loadout = new MovementFpsStartingLoadoutDefinition("custom",
+                    new[] { BasicMovementFpsGame.RiftLauncherId },
+                    new[] { BasicMovementFpsGame.GroundRiftId, BasicMovementFpsGame.OrbitPulseId });
+                controller.BootstrapWithLoadout(loadout);
+                root.SetActive(true);
+                yield return null;
+                var player = controller.Player;
+                void AssertLoadout()
+                {
+                    CollectionAssert.AreEqual(loadout.StartingGunIds, player.Guns.Select(item => item.Definition.Id));
+                    CollectionAssert.AreEqual(loadout.StartingPowerIds, player.AutoPowers.Select(item => item.Definition.Id));
+                    Assert.AreEqual(loadout.StartingGunIds[0], player.CurrentGun.Definition.Id);
+                }
+
+                AssertLoadout();
+                Assert.IsTrue(player.AddGun(BasicMovementFpsGame.CreateCarbineDefinition()));
+                Assert.IsTrue(player.AddAutoPower(BasicMovementFpsGame.CreateChainBoltDefinition()));
+                controller.RestartRun();
+                yield return null;
+                Assert.AreSame(player, controller.Player);
+                AssertLoadout();
+                Assert.Throws<System.InvalidOperationException>(() => controller.BootstrapWithLoadout(loadout));
+            }
+            finally { Object.DestroyImmediate(root); }
         }
 
         [UnityTest]
