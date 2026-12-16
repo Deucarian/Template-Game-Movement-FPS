@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Deucarian.Common;
+using Deucarian.TemplateGameMovementFps.Content;
 using Deucarian.Combat;
 using Deucarian.RunUpgrades;
 using Deucarian.TemplateGameMovementFps.Actors;
@@ -69,7 +70,15 @@ namespace Deucarian.TemplateGameMovementFps
         public void EnsureBootstrapped()
         {
             if (_content != null) return;
-            _content = new MovementFpsDefaultContent();
+            BootstrapWithLoadout(BasicMovementFpsGame.CreateStartingLoadoutDefinition());
+        }
+
+        /// <summary>Call once on an inactive controller before Awake. Restarts reuse this loadout.</summary>
+        public void BootstrapWithLoadout(MovementFpsStartingLoadoutDefinition loadout)
+        {
+            if (_content != null) throw new InvalidOperationException("The run is already initialized.");
+            if (loadout == null) throw new ArgumentNullException(nameof(loadout));
+            _content = new MovementFpsDefaultContent(loadout);
             try
             {
                 _world = new MovementFpsUnityWorld(transform, this, _content);

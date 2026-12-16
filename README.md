@@ -18,7 +18,11 @@ Do not use this as a generic movement controller, reusable FPS framework, regist
 
 Unity compatibility: `6000.3` or newer.
 
-Install from Unity Package Manager with one of these Git URLs:
+1. In Unity Package Manager, choose **Install package from Git URL**. Enter `https://github.com/Deucarian/Bootstrap.git#main` for Stable or `https://github.com/Deucarian/Bootstrap.git#develop` for Development.
+2. Open **Tools > Deucarian > Set Up or Repair...**. Choose the matching channel, review Editor, Logging and Package Installer, then confirm setup.
+3. After compilation, open **Tools > Deucarian > Package Installer...**. Select **Movement FPS**, review the dependencies and install.
+
+### Direct references for projects that already resolve all dependencies
 
 ```json
 "com.deucarian.template.game.movement-fps": "https://github.com/Deucarian/Template-Game-Movement-FPS.git#main"
@@ -32,7 +36,7 @@ Use `#main` for stable package consumption and `#develop` when testing active pa
 
 ## Play In 3 Minutes
 
-1. Add the package through Package Manager.
+1. Complete the installation above, then select the template in Package Manager.
 2. Import the `Basic Movement FPS Game` sample.
 3. Open the imported sample scene, or in this repository open `Samples~/BasicMovementFpsGame/Scenes/BasicMovementFpsGame.unity`.
 4. Press Play.
@@ -56,7 +60,8 @@ The scene contains a tiny bootstrap object. At runtime it creates the arena, pla
 
 - Weapons and powers: start in `Runtime/BasicMovementFpsGame.cs` with `CreateCarbineDefinition`, `CreateRiftLauncherDefinition`, `CreateOrbitPulseDefinition`, `CreateChainBoltDefinition`, and `CreateGroundRiftDefinition`.
 - Enemy pressure: tune `CreateEnemyDefinition`, `CreateLeapingRunnerDefinition`, `CreateBoneBulwarkDefinition`, `CreateChoirOgreDefinition`, and `CreatePrototypeWaveDefinition`.
-- Loadout: adjust `CreateStartingLoadoutDefinition` or the sample marker at `Samples~/BasicMovementFpsGame/Content/DefaultLoadout/loadout.json`.
+- Edit the ordered IDs in `BasicMovementFpsGame.CreateStartingLoadoutDefinition()` for the sample. The editor and player validate the same typed definition. The bundled `loadout.json` is a historical example only and is never loaded.
+- For a custom run, create a `MovementFpsStartingLoadoutDefinition`. Validate `BasicMovementFpsGame.CreateContentLibrary(loadout)` through `MovementFpsEditorContentValidation.ValidateContentLibrary` in editor code. Call `controller.BootstrapWithLoadout(loadout)` before activating its GameObject. Restart restores that selection in order.
 - Upgrades: update `CreateUpgradeCatalog`, then run content validation before committing.
 - Movement feel: inspect `Runtime/Definitions/MovementTuningDefinition.cs` and `Runtime/Movement/WallrunnerMotor.cs`; keep reusable movement extraction out of this template until there is a second product need.
 
@@ -128,7 +133,7 @@ No screenshot or GIF assets are committed yet. Add `Documentation~/media/` captu
 
 - Sample scene is missing: import `Basic Movement FPS Game` from Package Manager, or open the repository copy under `Samples~`.
 - Input does not respond: confirm `com.unity.inputsystem` is installed and Unity has completed a compile after adding the package.
-- Validation reports missing sample content: re-import the sample and check `Samples~/BasicMovementFpsGame/Content/DefaultLoadout/loadout.json`.
+- Validation reports missing sample content: re-import the sample and check `Samples~/BasicMovementFpsGame/Scenes/BasicMovementFpsGame.unity`.
 - Draft choices do not appear: collect XP gems until the required XP threshold is reached, then choose with `1`, `2`, or `3`.
 - Defeat or victory is stuck: press `R` to restart the run.
 

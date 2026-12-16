@@ -237,7 +237,10 @@ namespace Deucarian.TemplateGameMovementFps
                 startingPowerIds: new[] { OrbitPulseId, ChainBoltId, GroundRiftId });
         }
 
-        public static MovementFpsContentLibrary CreateContentLibrary()
+        public static MovementFpsContentLibrary CreateContentLibrary() =>
+            CreateContentLibrary(CreateStartingLoadoutDefinition());
+
+        public static MovementFpsContentLibrary CreateContentLibrary(MovementFpsStartingLoadoutDefinition startingLoadout)
         {
             return new MovementFpsContentLibrary(
                 guns: new[]
@@ -259,7 +262,7 @@ namespace Deucarian.TemplateGameMovementFps
                     CreateChoirOgreDefinition()
                 },
                 upgrades: CreateUpgradeCatalog(),
-                startingLoadout: CreateStartingLoadoutDefinition(),
+                startingLoadout: startingLoadout,
                 wave: CreatePrototypeWaveDefinition());
         }
 
