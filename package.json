@@ -1,8 +1,8 @@
 {
   "name": "com.deucarian.template.game.movement-fps",
   "version": "0.1.3",
-  "displayName": "Deucarian Template Game - Movement FPS",
-  "description": "Starter Unity game template for a movement-FPS horde arena slice with local wallrunner movement and clean Deucarian combat/upgrade adapters.",
+  "displayName": "KernKit Movement FPS",
+  "description": "Starter Unity game template for a movement-FPS horde arena slice with local wallrunner movement and adapters for KernKit Combat and KernKit Run Upgrades.",
   "unity": "6000.3",
   "author": {
     "name": "Deucarian"
@@ -13,7 +13,7 @@
   },
   "license": "MIT",
   "keywords": [
-    "deucarian",
+    "kernkit", "kernkits",
     "template",
     "game",
     "movement-fps",
