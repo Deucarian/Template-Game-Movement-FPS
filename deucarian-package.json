@@ -1,6 +1,6 @@
 {
   "packageId": "com.deucarian.template.game.movement-fps",
-  "displayName": "Deucarian Template Game - Movement FPS",
+  "displayName": "KernKit Movement FPS",
   "samplePolicy": "template",
   "ownedCapabilities": [],
   "runtimeAssemblies": [
