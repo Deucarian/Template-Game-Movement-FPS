@@ -1,4 +1,4 @@
-# Deucarian Template Game - Movement FPS
+# KernKit Movement FPS
 
 Playable Unity template package for a movement-FPS wallrunner horde arena. The sample boots into a small runtime-built arena with first-person movement, gunplay, autonomous powers, XP pickups, a three-choice upgrade draft, miniboss victory, defeat, and restart flow.
 
@@ -8,11 +8,11 @@ The template is intentionally a game slice, not a reusable FPS framework. Genre-
 
 Use this package when you want:
 
-- A Deucarian-shaped movement-FPS starter scene that can be opened and played quickly.
+- A Movement FPS starter scene that can be opened and played quickly.
 - A reference for composing Combat, Run Upgrades, Game Content Authoring, Gameplay Foundation, Common, and Unity Input System in a game template.
 - Local wallrun, slide, double-jump, first-person camera, horde escalation, and gun/power adapters that are safe to customize per game.
 
-Do not use this as a generic movement controller, reusable FPS framework, registry source of truth, or package installer surface. Those capabilities belong to lower reusable packages or other Deucarian owners.
+Do not use this as a generic movement controller, reusable FPS framework, registry source of truth, or package installer surface. Those capabilities belong to lower reusable packages or other KernKit owners.
 
 ## Install
 
@@ -80,14 +80,14 @@ The scene contains a tiny bootstrap object. At runtime it creates the arena, pla
 This slice uses:
 
 - `com.deucarian.common` for approved transient Unity object cleanup.
-- `com.deucarian.gameplay-foundation` for stable ID and deterministic primitive types surfaced by Deucarian runtime packages.
+- `com.deucarian.gameplay-foundation` for stable ID and deterministic primitive types surfaced by KernKit runtime packages.
 - `com.deucarian.combat` for health and damage resolution.
 - `com.deucarian.run-upgrades` for stable upgrade IDs, weighted draft choices, ranks, and selection state.
 - `com.deucarian.game-content-authoring` from editor validation code for report formatting.
 - `com.deucarian.editor` for the Control Center validation contribution.
 - `com.unity.inputsystem` for the sample first-person input path.
 
-It deliberately does not use Deucarian Session for gameplay run state and does not route player movement through World Navigation.
+It deliberately does not use KernKit Session for gameplay run state and does not route player movement through World Navigation.
 
 ## Local Template Code
 
@@ -107,7 +107,7 @@ Keep these systems local to this template until reuse is proven across another m
 
 From the Unity editor, run:
 
-`Deucarian Control Center > Developer > Movement FPS Content > Validate Content`
+`KernKits Control Center > Developer > Movement FPS Content > Validate Content`
 
 The Control Center action validates sample files and runtime catalogs for IDs, references, loadout entries, wave enemies, upgrade targets, and miniboss references. The report is written to the Unity console for template developer visibility.
 
